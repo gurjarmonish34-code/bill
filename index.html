@@ -1,0 +1,507 @@
+!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 STAR HOTEL</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+body{
+ background:#f5f5f5;
+ color:#222;
+}
+header{
+ background:#151515;
+ color:white;
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.logo{
+ color:#d5a747;
+ font-size:27px;
+ font-weight:bold;
+}
+nav button{
+ background:none;
+ border:1px solid #d5a747;
+ color:white;
+ padding:10px 15px;
+ margin:3px;
+ cursor:pointer;
+ border-radius:5px;
+}
+nav button:hover{
+ background:#d5a747;
+ color:black;
+}
+.page{
+ display:none;
+ padding:35px 7%;
+ min-height:75vh;
+}
+.page.active{display:block;}
+.hero{
+ background:linear-gradient(#0008,#0009),
+ url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400')
+ center/cover;
+ height:340px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:white;
+ border-radius:12px;
+ margin-bottom:30px;
+}
+.hero h1{
+ font-size:45px;
+ color:#e5bb64;
+}
+.hero p{margin-top:15px;font-size:18px;}
+h2{margin-bottom:20px;color:#a77b25;}
+input,select{
+ padding:12px;
+ border:1px solid #ccc;
+ border-radius:5px;
+ margin:8px 0;
+ width:100%;
+}
+.btn{
+ background:#bd913b;
+ color:white;
+ border:0;
+ padding:12px 20px;
+ border-radius:5px;
+ cursor:pointer;
+ margin:5px 0;
+}
+.btn:hover{background:#8c6827;}
+.menu{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.item{
+ background:white;
+ border-radius:10px;
+ overflow:hidden;
+ box-shadow:0 3px 12px #0001;
+}
+.item img{
+ width:100%;
+ height:170px;
+ object-fit:cover;
+}
+.item-content{padding:15px;}
+.item h3{margin-bottom:8px;}
+.price{
+ color:#ad7b24;
+ font-weight:bold;
+ margin:10px 0;
+}
+.cart,.panel{
+ background:white;
+ padding:22px;
+ border-radius:10px;
+ margin-top:25px;
+ box-shadow:0 3px 12px #0001;
+}
+.order{
+ background:white;
+ border-left:5px solid #bd913b;
+ padding:18px;
+ border-radius:8px;
+ margin-bottom:15px;
+ box-shadow:0 2px 8px #0001;
+}
+.order p{margin:8px 0;}
+.status{
+ display:inline-block;
+ padding:7px 12px;
+ background:#fff0c9;
+ color:#805b13;
+ border-radius:20px;
+ font-size:13px;
+ font-weight:bold;
+}
+#qrcode{
+ margin:20px auto;
+ width:fit-content;
+}
+footer{
+ background:#151515;
+ color:white;
+ text-align:center;
+ padding:25px;
+}
+.total{
+ font-size:22px;
+ font-weight:bold;
+ color:#a77b25;
+ margin:15px 0;
+}
+.small{font-size:13px;color:#777;}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center;}
+ .hero h1{font-size:32px;}
+ .page{padding:25px 5%;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">★ 5 STAR HOTEL</div>
+ <nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('customer')">Menu</button>
+  <button onclick="showPage('kitchen')">Kitchen Dashboard</button>
+  <button onclick="showPage('qr')">QR Generator</button>
+ </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="hero">
+  <div>
+   <h1>Welcome to 5 STAR HOTEL</h1>
+   <p>Experience Luxury & Delicious Food</p>
+   <br>
+   <button class="btn" onclick="showPage('customer')">
+    Explore Menu
+   </button>
+  </div>
+ </div>
+
+ <h2>Our Restaurant</h2>
+ <p>
+  Welcome to 5 STAR HOTEL. Scan your table QR code,
+  select your favourite food and enjoy our service.
+ </p>
+ <br>
+ <button class="btn" onclick="showPage('qr')">
+  Generate Table QR Code
+ </button>
+</section>
+
+<!-- CUSTOMER PAGE -->
+<section id="customer" class="page">
+
+ <h2>Our Food Menu</h2>
+
+ <label>Select Table Number</label>
+ <select id="tableNo">
+  <option value="1">Table 1</option>
+  <option value="2">Table 2</option>
+  <option value="3">Table 3</option>
+  <option value="4">Table 4</option>
+  <option value="5">Table 5</option>
+  <option value="6">Table 6</option>
+  <option value="7">Table 7</option>
+  <option value="8">Table 8</option>
+  <option value="9">Table 9</option>
+  <option value="10">Table 10</option>
+ </select>
+
+ <div class="menu" id="menu"></div>
+
+ <div class="cart">
+  <h2>🛒 Your Cart</h2>
+  <div id="cartItems">No items added</div>
+  <div class="total" id="total">Total: ₹0</div>
+  <button class="btn" onclick="placeOrder()">Place Order</button>
+ </div>
+
+ <div class="panel">
+  <h2>My Order Status</h2>
+  <div id="myOrders">Your orders will appear here.</div>
+ </div>
+
+</section>
+
+<!-- KITCHEN DASHBOARD -->
+<section id="kitchen" class="page">
+ <h2>👨‍🍳 Kitchen Dashboard</h2>
+
+ <div class="panel">
+  <h3>Live Orders</h3>
+  <br>
+  <div id="ordersList"></div>
+ </div>
+</section>
+
+<!-- QR GENERATOR -->
+<section id="qr" class="page">
+ <h2>QR Code Generator</h2>
+
+ <div class="panel">
+  <h3>Generate Table QR Code</h3>
+  <p class="small">Select table number and generate its QR code.</p>
+
+  <select id="qrTable">
+   <option value="1">Table 1</option>
+   <option value="2">Table 2</option>
+   <option value="3">Table 3</option>
+   <option value="4">Table 4</option>
+   <option value="5">Table 5</option>
+   <option value="6">Table 6</option>
+   <option value="7">Table 7</option>
+   <option value="8">Table 8</option>
+   <option value="9">Table 9</option>
+   <option value="10">Table 10</option>
+  </select>
+
+  <button class="btn" onclick="generateQR()">Generate QR Code</button>
+
+  <div id="qrcode"></div>
+  <p id="qrText"></p>
+  <button class="btn" onclick="downloadQR()">Download QR Code</button>
+ </div>
+</section>
+
+<footer>
+ <h3>★ 5 STAR HOTEL</h3>
+ <p>Luxury Dining | Delicious Food | Best Service</p>
+ <p>© 2026 5 STAR HOTEL</p>
+</footer>
+
+<script>
+
+const foods=[
+ {id:1,name:"Paneer Butter Masala",price:220,
+ img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600"},
+ {id:2,name:"Veg Biryani",price:180,
+ img:"https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600"},
+ {id:3,name:"Pizza",price:250,
+ img:"https://images.unsplash.com/photo- pizza"},
+ {id:4,name:"Burger",price:150,
+ img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"},
+ {id:5,name:"Dal Makhani",price:190,
+ img:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"},
+ {id:6,name:"Masala Dosa",price:120,
+ img:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600"},
+ {id:7,name:"Cold Coffee",price:100,
+ img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600"},
+ {id:8,name:"Chocolate Cake",price:130,
+ img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"}
+];
+
+let cart=[];
+let orders=JSON.parse(localStorage.getItem("hotelOrders")||"[]");
+let currentOrderIds=[];
+
+function save(){
+ localStorage.setItem("hotelOrders",JSON.stringify(orders));
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="kitchen") renderOrders();
+ if(id==="customer") renderMyOrders();
+}
+
+function renderMenu(){
+ document.getElementById("menu").innerHTML=foods.map(f=>`
+ <div class="item">
+  <img src="${f.img}" onerror="this.src='https://placehold.co/600x400?text=Food'">
+  <div class="item-content">
+   <h3>${f.name}</h3>
+   <div class="price">₹${f.price}</div>
+   <button class="btn" onclick="addCart(${f.id})">Add to Cart +</button>
+  </div>
+ </div>
+ `).join("");
+}
+
+function addCart(id){
+ let food=foods.find(f=>f.id===id);
+ let found=cart.find(x=>x.id===id);
+ if(found) found.qty++;
+ else cart.push({...food,qty:1});
+ renderCart();
+}
+
+function renderCart(){
+ let html="";
+ let total=0;
+
+ cart.forEach((item,i)=>{
+  total+=item.price*item.qty;
+  html+=`
+  <p>
+   ${item.name} - ₹${item.price}
+   <button onclick="changeQty(${i},-1)">-</button>
+   ${item.qty}
+   <button onclick="changeQty(${i},1)">+</button>
+  </p>`;
+ });
+
+ document.getElementById("cartItems").innerHTML=html||"No items added";
+ document.getElementById("total").innerText="Total: ₹"+total;
+}
+
+function changeQty(i,n){
+ cart[i].qty+=n;
+ if(cart[i].qty<=0) cart.splice(i,1);
+ renderCart();
+}
+
+function placeOrder(){
+ if(cart.length===0){
+  alert("Please add some food items!");
+  return;
+ }
+
+ let table=document.getElementById("tableNo").value;
+ let order={
+  id:Date.now(),
+  table:table,
+  items:cart.map(x=>({...x})),
+  total:cart.reduce((s,x)=>s+x.price*x.qty,0),
+  status:"Received",
+  time:new Date().toLocaleTimeString()
+ };
+
+ orders.push(order);
+ currentOrderIds.push(order.id);
+ save();
+
+ cart=[];
+ renderCart();
+ renderOrders();
+ renderMyOrders();
+
+ alert("Order successfully placed!");
+}
+
+function renderOrders(){
+ let box=document.getElementById("ordersList");
+
+ if(orders.length===0){
+  box.innerHTML="No orders received yet.";
+  return;
+ }
+
+ box.innerHTML=orders.slice().reverse().map(o=>`
+ <div class="order">
+  <h3>Order #${o.id.toString().slice(-5)}</h3>
+  <p><b>Table:</b> ${o.table}</p>
+  <p><b>Time:</b> ${o.time}</p>
+  <p><b>Items:</b></p>
+  ${o.items.map(i=>`<p>${i.name} × ${i.qty}</p>`).join("")}
+  <p><b>Total: ₹${o.total}</b></p>
+  <p>Status: <span class="status">${o.status}</span></p>
+
+  <button class="btn" onclick="updateStatus(${o.id},'Preparing')">
+   Preparing
+  </button>
+
+  <button class="btn" onclick="updateStatus(${o.id},'Done')">
+   Done
+  </button>
+ </div>
+ `).join("");
+}
+
+function updateStatus(id,status){
+ let order=orders.find(o=>o.id===id);
+ if(!order)return;
+ order.status=status;
+ save();
+ renderOrders();
+ renderMyOrders();
+}
+
+function renderMyOrders(){
+ let my=document.getElementById("myOrders");
+ let table=document.getElementById("tableNo").value;
+
+ let list=orders.filter(o=>
+  currentOrderIds.includes(o.id) || o.table===table
+ );
+
+ if(!list.length){
+  my.innerHTML="No orders yet.";
+  return;
+ }
+
+ my.innerHTML=list.slice().reverse().map(o=>`
+ <div class="order">
+  <h3>Order #${o.id.toString().slice(-5)}</h3>
+  <p>Table ${o.table}</p>
+  <p>Total: ₹${o.total}</p>
+  <p>Status: <span class="status">${o.status}</span></p>
+ </div>
+ `).join("");
+}
+
+function generateQR(){
+ let table=document.getElementById("qrTable").value;
+ let url=new URL(location.href);
+ url.search="";
+ url.hash="";
+ url.searchParams.set("table",table);
+
+ document.getElementById("qrcode").innerHTML="";
+
+ new QRCode(document.getElementById("qrcode"),{
+  text:url.href,
+  width:220,
+  height:220,
+  correctLevel:QRCode.CorrectLevel.H
+ });
+
+ document.getElementById("qrText").innerText="QR Code for Table "+table;
+}
+
+function downloadQR(){
+ let img=document.querySelector("#qrcode img");
+ if(!img){
+  alert("Please generate QR code first!");
+  return;
+ }
+ let a=document.createElement("a");
+ a.href=img.src;
+ a.download="5-star-hotel-table-QR.png";
+ a.click();
+}
+
+// Automatic order updates across tabs
+window.addEventListener("storage",e=>{
+ if(e.key==="hotelOrders"){
+  orders=JSON.parse(e.newValue||"[]");
+  renderOrders();
+  renderMyOrders();
+ }
+});
+
+// Open correct table after QR scan
+let params=new URLSearchParams(location.search);
+let scannedTable=params.get("table");
+if(scannedTable && Number(scannedTable)>=1 && Number(scannedTable)<=10){
+ document.getElementById("tableNo").value=scannedTable;
+ showPage("customer");
+}
+
+renderMenu();
+renderCart();
+renderOrders();
+
+</script>
+</body>
+</html>
